@@ -64,7 +64,7 @@ useScrollReveal(content, {
     id="about"
     aria-labelledby="about-title"
     data-menu-theme="light"
-    class="relative z-20 overflow-x-clip bg-[#dce7e8] text-[#0d2237]"
+    class="relative z-20 overflow-x-clip bg-transparent text-[#0d2237]"
   >
     <CloudTransition
       data-menu-theme="light"

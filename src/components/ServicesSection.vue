@@ -55,7 +55,7 @@ useScrollReveal(content, {
     id="services"
     data-menu-theme="light"
     aria-labelledby="services-title"
-    class="relative z-20 overflow-x-clip bg-[#dce7e8] text-[#0d2237]"
+    class="relative z-20 overflow-x-clip bg-transparent text-[#0d2237]"
   >
     <div
       ref="content"

@@ -16,6 +16,7 @@ MARCAB is a responsive Vue website for La Marocaine de Cabotage, focused on Moro
 - `src/components/ui` — reusable interface primitives
 - `src/composables` — reusable Vue behavior
 - `src/constants` — shared static application data
+- `src/layouts` — shared page-level layout systems
 - `src/types` — shared TypeScript definitions
 - `src/assets` — production images and video assets
 
