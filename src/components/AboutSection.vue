@@ -39,11 +39,30 @@ useScrollReveal(content, {
         >
           About Us
         </h2>
+        <div
+          data-reveal
+          class="mt-6 flex max-w-[360px] items-start gap-4 text-[#0d2237] sm:mt-8 sm:gap-5"
+        >
+          <span
+            aria-hidden="true"
+            class="font-serif text-[72px] leading-[0.78]"
+          >
+            “
+          </span>
+
+          <div class="min-w-0 flex-1 pt-1">
+            <span aria-hidden="true" class="flex items-center">
+              <span class="h-px flex-1 bg-[#0d2237]/45" />
+              <span class="size-1.5 rounded-full bg-[#0d2237]" />
+            </span>
+            <p class="type-h3 mt-4 text-left">MARCAB</p>
+          </div>
+        </div>
+
         <p
           data-reveal
-          class="type-paragraph-lg mt-6 text-justify text-[#526975] hyphens-auto sm:mt-8"
+          class="type-paragraph-lg mt-6 text-justify text-[#526975] hyphens-auto"
         >
-          <span class="type-h3 mb-5 block text-left text-[#0d2237]">“MARCAB”</span>
           We are a Moroccan maritime company dedicated to dependable coastal shipping and integrated logistics. We connect ports, businesses, and communities across Morocco through carefully coordinated operations that keep goods moving safely, efficiently, and on time. Our approach combines local maritime knowledge with close operational oversight, clear communication, and solutions shaped around the realities of every journey. From planning at the port to delivery along the coast, we work to simplify complex movements, support lasting partnerships, and give every customer confidence that their cargo is managed with care from start to finish.
         </p>
       </div>
