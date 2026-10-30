@@ -30,15 +30,15 @@ const updateClouds = () => {
 
   if (!root.value || !scene.value) return
 
-  const section = root.value.closest('section')
+  const surface = root.value.closest('section, footer')
 
-  if (!section) return
+  if (!surface) return
 
-  const sectionTop = section.getBoundingClientRect().top
+  const surfaceTop = surface.getBoundingClientRect().top
   const viewportHeight = window.innerHeight
   const revealStart = viewportHeight
   const revealEnd = viewportHeight * 0.42
-  const progress = clamp((revealStart - sectionTop) / (revealStart - revealEnd))
+  const progress = clamp((revealStart - surfaceTop) / (revealStart - revealEnd))
   const reducedMotion = motionQuery?.matches ?? false
 
   scene.value.style.opacity = reducedMotion
