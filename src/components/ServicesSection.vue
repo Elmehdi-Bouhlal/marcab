@@ -5,6 +5,7 @@ import cloudUrl from '../assets/cloud.webp'
 import { SERVICES } from '../constants/services'
 import { useScrollReveal } from '../composables/useScrollReveal'
 import type { ServiceIcon } from '../types/service'
+import CompanyQuote from './ui/CompanyQuote.vue'
 
 const SERVICE_ICONS: Record<ServiceIcon, Component> = {
   maritime: Ship,
@@ -58,50 +59,34 @@ useScrollReveal(content, {
       class="mx-auto w-full max-w-[1600px] px-6 pt-6 pb-16 sm:px-10 sm:pt-8 sm:pb-20 lg:px-[52px] lg:pt-10 lg:pb-24"
     >
       <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16">
-        <header class="max-w-[560px] lg:col-span-5">
-          <h2
-            id="services-title"
-            data-reveal
-            class="type-h2 text-balance"
-          >
-            Our Services
-          </h2>
-          <p
-            data-reveal
-            class="type-paragraph-lg mt-6 text-justify text-[#526975] hyphens-auto sm:mt-8"
-          >
-            MARCAB provides specialized maritime solutions across Morocco, the Mediterranean, Europe, and West Africa. From transport and vessel chartering to port agency support and operational performance, our teams combine technical expertise, responsive coordination, and rigorous standards to keep liquid-bulk supply chains moving with confidence.
-          </p>
-        </header>
-
-        <div data-reveal class="min-w-0 lg:col-span-7">
-          <div class="relative isolate mx-auto aspect-square w-full max-w-[610px]">
+        <div data-reveal class="min-w-0 lg:col-span-6">
+          <div class="relative mx-auto aspect-square w-full max-w-[500px]">
             <img
               :src="cloudUrl"
               alt=""
               loading="lazy"
               decoding="async"
-              class="absolute inset-0 -z-10 size-full object-contain"
+              class="pointer-events-none absolute inset-0 z-0 size-full object-contain"
             />
 
             <Transition name="service-cloud" mode="out-in">
               <article
                 :key="activeService.id"
-                class="absolute inset-[17%] flex flex-col items-center justify-center text-center"
+                class="service-cloud__content absolute z-10 flex flex-col items-center justify-center text-center"
               >
                 <component
                   :is="activeServiceIcon"
-                  :size="52"
+                  class="size-10 sm:size-12"
                   :stroke-width="1.2"
                   aria-hidden="true"
                 />
-                <p class="type-label mt-4 tracking-[0.16em] text-[#526975] uppercase">
+                <p class="type-label mt-3 tracking-[0.16em] text-[#526975] uppercase">
                   {{ activeService.id }} — Service
                 </p>
-                <h3 class="type-h4 mt-3 max-w-[320px] text-balance">
+                <h3 class="type-h4 mt-2 max-w-[300px] text-balance">
                   {{ activeService.title }}
                 </h3>
-                <p class="type-paragraph-sm mt-4 max-w-[340px] text-pretty text-[#526975]">
+                <p class="type-paragraph-sm mt-3 max-w-[300px] text-pretty text-[#526975]">
                   {{ activeService.description }}
                 </p>
               </article>
@@ -158,12 +143,38 @@ useScrollReveal(content, {
             Featured service: {{ activeService.title }}
           </p>
         </div>
+
+        <header class="max-w-[590px] lg:col-span-6 lg:justify-self-end">
+          <h2
+            id="services-title"
+            data-reveal
+            class="type-h2 text-balance"
+          >
+            Our Services
+          </h2>
+
+          <CompanyQuote
+            data-reveal
+            class="mt-6 sm:mt-8"
+          />
+
+          <p
+            data-reveal
+            class="type-paragraph-lg mt-6 text-justify text-[#526975] hyphens-auto"
+          >
+            MARCAB provides specialized maritime solutions across Morocco, the Mediterranean, Europe, and West Africa. As an experienced operator in the liquid-bulk logistics chain, we support clients through maritime transport, vessel chartering, vessel agency services, and disciplined operational performance. Our teams combine technical knowledge, responsive coordination, and rigorous standards to plan each movement with care. From selecting the right capacity to managing port calls and evolving operational requirements, we work closely with our partners to keep hydrocarbon supply chains safe, efficient, and dependable from one stage to the next.
+          </p>
+        </header>
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
+.service-cloud__content {
+  inset: 14%;
+}
+
 .service-cloud-enter-active,
 .service-cloud-leave-active {
   transition:
@@ -179,6 +190,12 @@ useScrollReveal(content, {
 .service-cloud-leave-to {
   opacity: 0;
   transform: translateY(-8px) scale(0.98);
+}
+
+@media (min-width: 40rem) {
+  .service-cloud__content {
+    inset: 18%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
