@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Instrument Serif', serif;
+  --color-ink: #0b1629;
+}
+
+@layer base {
+  :root {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: #051626;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  button,
+  a {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  h1,
+  .type-h1 {
+    @apply font-serif text-[40px] leading-[1.05] font-normal;
+  }
+
+  h2,
+  .type-h2 {
+    @apply font-serif text-[34px] leading-[1.1] font-normal;
+  }
+
+  h3,
+  .type-h3 {
+    @apply font-serif text-[28px] leading-[1.15] font-normal;
+  }
+
+  h4,
+  .type-h4 {
+    @apply font-serif text-[24px] leading-[1.2] font-normal;
+  }
+
+  h5,
+  .type-h5 {
+    @apply font-sans text-[20px] leading-[1.3] font-semibold;
+  }
+
+  h6,
+  .type-h6 {
+    @apply font-sans text-[18px] leading-[1.4] font-semibold;
+  }
+
+  .type-paragraph-lg {
+    @apply font-sans text-[16px] leading-[1.5] font-normal;
+  }
+
+  .type-paragraph {
+    @apply font-sans text-[16px] leading-[1.6] font-normal;
+  }
+
+  .type-paragraph-sm {
+    @apply font-sans text-[14px] leading-[1.5] font-normal;
+  }
+
+  .type-nav {
+    @apply font-sans text-[15px] leading-[1.4] font-medium;
+  }
+
+  .type-button {
+    @apply font-sans text-[16px] leading-[1.4] font-medium;
+  }
+
+  .type-label {
+    @apply font-sans text-[12px] leading-[1.4] font-medium;
+  }
+
+  @media (min-width: 48rem) {
+    h1,
+    .type-h1 {
+      @apply text-[64px];
+    }
+
+    h2,
+    .type-h2 {
+      @apply text-[48px];
+    }
+
+    h3,
+    .type-h3 {
+      @apply text-[36px];
+    }
+
+    h4,
+    .type-h4 {
+      @apply text-[28px];
+    }
+
+    h5,
+    .type-h5 {
+      @apply text-[22px];
+    }
+
+    .type-paragraph-lg {
+      @apply text-[18px];
+    }
+  }
+}
