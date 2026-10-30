@@ -8,6 +8,7 @@ export default defineConfig({
     vue(),
     ui({
       dts: false,
+      router: false,
       experimental: {
         componentDetection: true,
       },
