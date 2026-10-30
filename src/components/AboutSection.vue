@@ -43,7 +43,7 @@ useScrollReveal(content, {
           data-reveal
           class="type-paragraph-lg mt-6 text-pretty text-[#526975] sm:mt-8"
         >
-          MARCAB is a Moroccan maritime company dedicated to dependable coastal shipping and integrated logistics. We connect ports, businesses, and communities across Morocco through carefully coordinated operations that keep goods moving safely, efficiently, and on time.
+          MARCAB is a Moroccan maritime company dedicated to dependable coastal shipping and integrated logistics. We connect ports, businesses, and communities across Morocco through carefully coordinated operations that keep goods moving safely, efficiently, and on time. Our approach combines local maritime knowledge with close operational oversight, clear communication, and solutions shaped around the realities of every journey. From planning at the port to delivery along the coast, we work to simplify complex movements, support lasting partnerships, and give every customer confidence that their cargo is managed with care from start to finish.
         </p>
       </div>
 
