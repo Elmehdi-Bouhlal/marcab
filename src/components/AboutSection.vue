@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { ShipCargo } from '@lucide/vue'
 import cloudBoatServiceUrl from '../assets/about/cloud-boat-service.webp'
 import { useScrollReveal } from '../composables/useScrollReveal'
 import CloudTransition from './ui/CloudTransition.vue'
@@ -55,7 +56,10 @@ useScrollReveal(content, {
               <span class="h-px flex-1 bg-[#0d2237]/45" />
               <span class="size-1.5 rounded-full bg-[#0d2237]" />
             </span>
-            <p class="type-h3 mt-4 text-left">MARCAB</p>
+            <div class="mt-4 flex items-center gap-3">
+              <ShipCargo :size="32" :stroke-width="1.35" aria-hidden="true" />
+              <p class="type-h3 text-left">MARCAB</p>
+            </div>
           </div>
         </div>
 
