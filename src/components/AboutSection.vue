@@ -30,7 +30,7 @@ useScrollReveal(content, {
 
     <div
       ref="content"
-      class="mx-auto grid w-full max-w-[1600px] items-center gap-12 px-6 py-20 sm:px-10 sm:py-24 lg:min-h-[720px] lg:grid-cols-12 lg:gap-10 lg:px-[52px] lg:py-28"
+      class="mx-auto grid w-full max-w-[1600px] items-center gap-10 px-6 pt-8 pb-6 sm:px-10 sm:pt-10 sm:pb-8 lg:grid-cols-12 lg:gap-10 lg:px-[52px] lg:pt-12 lg:pb-8"
     >
       <div class="max-w-[560px] lg:col-span-5">
         <h2
