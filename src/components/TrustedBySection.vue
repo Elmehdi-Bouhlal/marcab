@@ -42,9 +42,10 @@ useScrollReveal(content, {
       <div data-reveal class="mt-8 sm:mt-10">
         <UMarquee
           :repeat="3"
+          :overlay="false"
           pause-on-hover
           aria-label="Companies that trust MARCAB"
-          class="trusted-by-marquee py-2"
+          class="py-2"
         >
           <figure
             v-for="partner in TRUSTED_PARTNERS"
@@ -64,10 +65,3 @@ useScrollReveal(content, {
     </div>
   </section>
 </template>
-
-<style scoped>
-.trusted-by-marquee {
-  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-}
-</style>
