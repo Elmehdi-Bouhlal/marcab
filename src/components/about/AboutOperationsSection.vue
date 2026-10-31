@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import cargoOperationsImageUrl from '../../assets/about/about-cargo-operations.webp'
+import operationsTerminalImageUrl from '../../assets/about/about-operations-terminal.png'
 import { ABOUT_OPERATION_FACTS, ABOUT_STATS } from '../../constants/about'
 import { useScrollReveal } from '../../composables/useScrollReveal'
 
@@ -55,7 +55,7 @@ useScrollReveal(content, {
         <div data-reveal class="lg:col-span-6">
           <figure class="group relative min-h-[430px] overflow-hidden rounded-[24px] lg:min-h-full">
             <img
-              :src="cargoOperationsImageUrl"
+              :src="operationsTerminalImageUrl"
               alt="Cargo operations coordinated beside a vessel at sunset"
               loading="lazy"
               decoding="async"

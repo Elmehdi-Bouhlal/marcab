@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import mooringImageUrl from '../../assets/about/about-mooring.webp'
+import storyCrewImageUrl from '../../assets/about/about-story-crew.png'
 import { useScrollReveal } from '../../composables/useScrollReveal'
 import CloudTransition from '../ui/CloudTransition.vue'
 import CompanyQuote from '../ui/CompanyQuote.vue'
@@ -54,7 +54,7 @@ useScrollReveal(content, {
       <div data-reveal class="relative lg:col-span-6 lg:pl-8">
         <figure class="group relative aspect-[4/5] overflow-hidden rounded-[28px] sm:aspect-[5/4] lg:aspect-[4/5]">
           <img
-            :src="mooringImageUrl"
+            :src="storyCrewImageUrl"
             alt="Mooring crew working aboard a vessel at sunset"
             loading="lazy"
             decoding="async"

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ArrowDown } from '@lucide/vue'
-import vesselImageUrl from '../../assets/about/about-vessel.webp'
+import heroImageUrl from '../../assets/about/about-hero-maritime.png'
 import { ABOUT_STATS } from '../../constants/about'
 import { useScrollLift } from '../../composables/useScrollLift'
 import SiteNavigation from '../SiteNavigation.vue'
@@ -25,15 +25,15 @@ useScrollLift(heroContent, hero, {
     id="about-page"
     data-menu-theme="dark"
     aria-labelledby="about-page-title"
-    class="relative isolate min-h-[94svh] overflow-hidden bg-[#071727] bg-cover bg-center text-white"
-    :style="{ backgroundImage: `url(${vesselImageUrl})` }"
+    class="relative isolate min-h-[100svh] w-full overflow-hidden bg-[#071727] bg-cover bg-center text-white"
+    :style="{ backgroundImage: `url(${heroImageUrl})` }"
   >
     <div
       class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(2,18,34,0.55)_0%,rgba(2,18,34,0.12)_38%,rgba(2,15,28,0.82)_100%)]"
       aria-hidden="true"
     />
 
-    <div class="mx-auto flex min-h-[94svh] w-full max-w-[1600px] flex-col px-6 py-7 sm:px-10 sm:py-9 lg:px-[52px] lg:py-[39px]">
+    <div class="mx-auto flex min-h-[100svh] w-full max-w-[1600px] flex-col px-6 py-7 sm:px-10 sm:py-9 lg:px-[52px] lg:py-[39px]">
       <SiteNavigation />
 
       <div

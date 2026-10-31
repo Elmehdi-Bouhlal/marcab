@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import crewImageUrl from '../../assets/about/about-crew.webp'
+import standardsCrewImageUrl from '../../assets/about/about-standards-crew.png'
 import { ABOUT_STANDARDS } from '../../constants/about'
 import { useScrollReveal } from '../../composables/useScrollReveal'
 
@@ -27,7 +27,7 @@ useScrollReveal(content, {
         class="relative isolate min-h-[660px] overflow-hidden rounded-[28px] sm:min-h-[620px] sm:rounded-[36px] lg:min-h-[680px]"
       >
         <img
-          :src="crewImageUrl"
+          :src="standardsCrewImageUrl"
           alt="MARCAB crew members working aboard a vessel"
           loading="lazy"
           decoding="async"
