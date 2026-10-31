@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ArrowDown } from '@lucide/vue'
-import heroImageUrl from '../../assets/about/about-hero-maritime.png'
-import { ABOUT_STATS } from '../../constants/about'
+import heroImageUrl from '../../assets/about/about-hero-bow.png'
 import { useScrollLift } from '../../composables/useScrollLift'
 import SiteNavigation from '../SiteNavigation.vue'
 import AppButton from '../ui/AppButton.vue'
@@ -36,41 +35,32 @@ useScrollLift(heroContent, hero, {
     <div class="mx-auto flex min-h-[100svh] w-full max-w-[1600px] flex-col px-6 py-7 sm:px-10 sm:py-9 lg:px-[52px] lg:py-[39px]">
       <SiteNavigation />
 
-      <div
-        ref="heroContent"
-        class="mt-auto grid items-end gap-10 pt-24 pb-16 lg:grid-cols-12 lg:gap-12 lg:pb-20"
-      >
-        <div class="lg:col-span-7">
-          <p class="type-label tracking-[0.2em] text-white/70 uppercase">
-            Moroccan shipowner · Since 2002
-          </p>
-          <h1
-            id="about-page-title"
-            class="type-h1 mt-5 max-w-[820px] text-balance text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.25)]"
-          >
-            Maritime experience,
-            <span class="block">built on trust.</span>
-          </h1>
-          <p class="type-paragraph-lg mt-6 max-w-[660px] text-pretty text-white/80">
-            MARCAB connects Morocco to regional and international markets through disciplined maritime transport, experienced people, and a modern fleet dedicated to liquid-bulk cargo.
-          </p>
-
-          <AppButton href="#our-story" class="mt-8">
-            <ArrowDown :size="20" :stroke-width="1.7" aria-hidden="true" />
-            <span>Discover</span>
-          </AppButton>
-        </div>
-
-        <dl class="grid gap-3 sm:grid-cols-3 lg:col-span-5 lg:self-end">
-          <div
-            v-for="stat in ABOUT_STATS"
-            :key="stat.label"
-            class="rounded-[18px] border border-white/28 bg-white/10 p-5 backdrop-blur-md"
-          >
-            <dt class="type-label text-white/58">{{ stat.label }}</dt>
-            <dd class="type-h4 mt-2 text-white">{{ stat.value }}</dd>
+      <div ref="heroContent" class="mt-auto pt-24 pb-16 lg:pb-20">
+        <div class="grid items-end gap-10 border-t border-white/28 pt-7 lg:grid-cols-12 lg:gap-12 lg:pt-9">
+          <div class="lg:col-span-8">
+            <p class="type-label tracking-[0.2em] text-white/70 uppercase">
+              About MARCAB · La Marocaine de Cabotage
+            </p>
+            <h1
+              id="about-page-title"
+              class="type-h1 mt-5 max-w-[900px] text-balance text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.25)]"
+            >
+              Rooted in Morocco.
+              <span class="block">Ready for every horizon.</span>
+            </h1>
           </div>
-        </dl>
+
+          <div class="lg:col-span-4 lg:pb-1">
+            <p class="type-paragraph-lg max-w-[500px] text-pretty text-white/78">
+              Since 2002, MARCAB has combined Moroccan maritime knowledge, experienced teams, and disciplined operations to serve liquid-bulk supply chains at home and abroad.
+            </p>
+
+            <AppButton href="#our-story" class="mt-7">
+              <ArrowDown :size="20" :stroke-width="1.7" aria-hidden="true" />
+              <span>Our story</span>
+            </AppButton>
+          </div>
+        </div>
       </div>
     </div>
   </section>

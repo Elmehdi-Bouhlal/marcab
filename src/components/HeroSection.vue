@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Compass, MessageCircle } from '@lucide/vue'
-import heroImageUrl from '../assets/hero.webp'
+import { ArrowDown } from '@lucide/vue'
+import heroImageUrl from '../assets/about/about-hero-maritime.png'
+import { ABOUT_STATS } from '../constants/about'
 import { useScrollLift } from '../composables/useScrollLift'
 import AppButton from './ui/AppButton.vue'
-import ScrollDownButton from './ui/ScrollDownButton.vue'
 import SiteNavigation from './SiteNavigation.vue'
 
 const heroSection = ref<HTMLElement | null>(null)
@@ -17,7 +17,6 @@ useScrollLift(heroContent, heroSection, {
   endOffset: -180,
   completionRatio: 0.58,
 })
-
 </script>
 
 <template>
@@ -25,45 +24,53 @@ useScrollLift(heroContent, heroSection, {
     ref="heroSection"
     id="home"
     data-menu-theme="dark"
-    class="relative isolate flex min-h-[100svh] overflow-hidden bg-cover bg-center text-white"
+    class="relative isolate min-h-[100svh] w-full overflow-hidden bg-[#071727] bg-cover bg-center text-white"
     :style="{ backgroundImage: `url(${heroImageUrl})` }"
     aria-labelledby="hero-title"
   >
     <div
-      class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,20,39,0.3)_0%,rgba(2,18,34,0.08)_34%,rgba(3,15,29,0.52)_100%)]"
+      class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(2,18,34,0.55)_0%,rgba(2,18,34,0.12)_38%,rgba(2,15,28,0.82)_100%)]"
       aria-hidden="true"
     />
 
     <div class="mx-auto flex min-h-[100svh] w-full max-w-[1600px] flex-col px-6 py-7 sm:px-10 sm:py-9 lg:px-[52px] lg:py-[39px]">
       <SiteNavigation />
 
-      <div class="flex flex-1 items-end justify-center pt-12 pb-14 sm:pt-16 sm:pb-16 lg:pt-20">
-        <div ref="heroContent" class="mx-auto flex w-full max-w-[850px] flex-col items-center text-center">
-          <h1 id="hero-title" class="type-h1 text-balance text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.2)]">
-            Moving Morocco forward
-            <span class="block">with trusted cabotage</span>
+      <div
+        ref="heroContent"
+        class="mt-auto grid items-end gap-10 pt-24 pb-16 lg:grid-cols-12 lg:gap-12 lg:pb-20"
+      >
+        <div class="lg:col-span-7">
+          <p class="type-label tracking-[0.2em] text-white/70 uppercase">
+            Moroccan shipowner · Since 2002
+          </p>
+          <h1
+            id="hero-title"
+            class="type-h1 mt-5 max-w-[820px] text-balance text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.25)]"
+          >
+            Maritime experience,
+            <span class="block">built on trust.</span>
           </h1>
-
-          <p class="type-paragraph-lg mt-5 max-w-[720px] text-pretty text-white/95 sm:mt-6">
-            Reliable coastal shipping and logistics solutions designed<br class="hidden md:block" />
-            to move goods efficiently, safely, and on time.
+          <p class="type-paragraph-lg mt-6 max-w-[660px] text-pretty text-white/80">
+            MARCAB connects Morocco to regional and international markets through disciplined maritime transport, experienced people, and a modern fleet dedicated to liquid-bulk cargo.
           </p>
 
-          <div class="mt-9 flex w-full max-w-[500px] flex-col justify-center gap-4 sm:w-auto sm:max-w-none sm:flex-row sm:gap-5">
-            <AppButton href="#services">
-              <Compass :size="20" :stroke-width="1.7" aria-hidden="true" />
-              <span>Explore</span>
-            </AppButton>
-            <AppButton href="#contact" variant="secondary">
-              <MessageCircle :size="20" :stroke-width="1.7" aria-hidden="true" />
-              <span>Contact</span>
-            </AppButton>
-          </div>
+          <AppButton href="#about" class="mt-8">
+            <ArrowDown :size="20" :stroke-width="1.7" aria-hidden="true" />
+            <span>Discover</span>
+          </AppButton>
         </div>
-      </div>
 
-      <div class="absolute inset-x-0 bottom-5 z-10 flex justify-center sm:bottom-7">
-        <ScrollDownButton />
+        <dl class="grid gap-3 sm:grid-cols-3 lg:col-span-5 lg:self-end">
+          <div
+            v-for="stat in ABOUT_STATS"
+            :key="stat.label"
+            class="rounded-[18px] border border-white/28 bg-white/10 p-5 backdrop-blur-md"
+          >
+            <dt class="type-label text-white/58">{{ stat.label }}</dt>
+            <dd class="type-h4 mt-2 text-white">{{ stat.value }}</dd>
+          </div>
+        </dl>
       </div>
     </div>
   </section>
