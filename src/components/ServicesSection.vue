@@ -3,6 +3,7 @@ import { computed, ref, type Component } from 'vue'
 import { Anchor, ArrowLeft, ArrowRight, Gauge, Route, Ship } from '@lucide/vue'
 import cloudUrl from '../assets/cloud.webp'
 import { SERVICES } from '../constants/services'
+import { useFloatingMotion } from '../composables/useFloatingMotion'
 import { useScrollReveal } from '../composables/useScrollReveal'
 import type { ServiceIcon } from '../types/service'
 import CompanyQuote from './ui/CompanyQuote.vue'
@@ -15,7 +16,10 @@ const SERVICE_ICONS: Record<ServiceIcon, Component> = {
 }
 
 const content = ref<HTMLElement | null>(null)
+const serviceCloud = ref<HTMLElement | null>(null)
 const activeServiceId = ref(SERVICES[0]?.id ?? '')
+
+useFloatingMotion(serviceCloud)
 
 const activeServiceIndex = computed(() => {
   const index = SERVICES.findIndex((service) => service.id === activeServiceId.value)
@@ -60,7 +64,10 @@ useScrollReveal(content, {
     >
       <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16">
         <div data-reveal class="min-w-0 lg:col-span-6">
-          <div class="relative mx-auto aspect-square w-full max-w-[500px]">
+          <div
+            ref="serviceCloud"
+            class="relative mx-auto aspect-square w-full max-w-[500px]"
+          >
             <img
               :src="cloudUrl"
               alt=""

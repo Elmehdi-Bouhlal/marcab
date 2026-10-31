@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import cloudBoatServiceUrl from '../assets/about/cloud-boat-service.webp'
+import { useFloatingMotion } from '../composables/useFloatingMotion'
 import { useScrollReveal } from '../composables/useScrollReveal'
 import CloudTransition from './ui/CloudTransition.vue'
 import CompanyQuote from './ui/CompanyQuote.vue'
 
 const content = ref<HTMLElement | null>(null)
+const vesselImage = ref<HTMLImageElement | null>(null)
+
+useFloatingMotion(vesselImage)
 
 useScrollReveal(content, {
   offsetY: 32,
@@ -58,6 +62,7 @@ useScrollReveal(content, {
         class="flex min-h-[300px] items-center justify-center lg:col-span-7 lg:min-h-[520px] lg:justify-end"
       >
         <img
+          ref="vesselImage"
           :src="cloudBoatServiceUrl"
           alt="MARCAB cargo vessel emerging through clouds"
           loading="lazy"

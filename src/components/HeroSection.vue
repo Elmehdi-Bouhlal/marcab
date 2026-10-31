@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { Compass, MessageCircle } from '@lucide/vue'
 import heroImageUrl from '../assets/hero.webp'
 import { useScrollLift } from '../composables/useScrollLift'
 import AppButton from './ui/AppButton.vue'
@@ -54,8 +55,14 @@ const handleMenuToggle = () => {
           </p>
 
           <div class="mt-9 flex w-full max-w-[500px] flex-col justify-center gap-4 sm:w-auto sm:max-w-none sm:flex-row sm:gap-5">
-            <AppButton href="#services">Explore Services</AppButton>
-            <AppButton href="#contact" variant="secondary">Contact Us</AppButton>
+            <AppButton href="#services">
+              <Compass :size="20" :stroke-width="1.7" aria-hidden="true" />
+              <span>Explore</span>
+            </AppButton>
+            <AppButton href="#contact" variant="secondary">
+              <MessageCircle :size="20" :stroke-width="1.7" aria-hidden="true" />
+              <span>Contact</span>
+            </AppButton>
           </div>
         </div>
       </div>

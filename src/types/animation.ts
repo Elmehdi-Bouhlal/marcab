@@ -14,3 +14,10 @@ export interface ScrollLiftOptions {
   completionRatio?: number
 }
 
+export interface FloatingMotionOptions {
+  distanceY?: number
+  rotation?: number
+  duration?: number
+  delay?: number
+}
+

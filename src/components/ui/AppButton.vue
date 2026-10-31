@@ -26,7 +26,7 @@ const variantClasses = computed(() =>
     :is="href ? 'a' : 'button'"
     :href="href"
     :type="href ? undefined : 'button'"
-    class="type-button inline-flex min-h-16 w-full items-center justify-center rounded-[6px] border px-8 py-4 text-center shadow-sm transition duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto sm:min-w-64"
+    class="type-button inline-flex min-h-16 w-full items-center justify-center gap-3 rounded-[6px] border px-8 py-4 text-center shadow-sm transition duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:w-auto sm:min-w-64"
     :class="variantClasses"
   >
     <slot />
