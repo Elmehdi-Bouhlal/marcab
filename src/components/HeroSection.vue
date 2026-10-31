@@ -5,10 +5,8 @@ import heroImageUrl from '../assets/hero.webp'
 import { useScrollLift } from '../composables/useScrollLift'
 import AppButton from './ui/AppButton.vue'
 import ScrollDownButton from './ui/ScrollDownButton.vue'
-import FullscreenNavigation from './FullscreenNavigation.vue'
-import HeroHeader from './HeroHeader.vue'
+import SiteNavigation from './SiteNavigation.vue'
 
-const isMenuOpen = ref(false)
 const heroSection = ref<HTMLElement | null>(null)
 const heroContent = ref<HTMLElement | null>(null)
 
@@ -20,9 +18,6 @@ useScrollLift(heroContent, heroSection, {
   completionRatio: 0.58,
 })
 
-const handleMenuToggle = () => {
-  isMenuOpen.value = !isMenuOpen.value
-}
 </script>
 
 <template>
@@ -40,7 +35,7 @@ const handleMenuToggle = () => {
     />
 
     <div class="mx-auto flex min-h-[100svh] w-full max-w-[1600px] flex-col px-6 py-7 sm:px-10 sm:py-9 lg:px-[52px] lg:py-[39px]">
-      <HeroHeader :is-menu-open="isMenuOpen" @menu-click="handleMenuToggle" />
+      <SiteNavigation />
 
       <div class="flex flex-1 items-end justify-center pt-12 pb-14 sm:pt-16 sm:pb-16 lg:pt-20">
         <div ref="heroContent" class="mx-auto flex w-full max-w-[850px] flex-col items-center text-center">
@@ -71,7 +66,5 @@ const handleMenuToggle = () => {
         <ScrollDownButton />
       </div>
     </div>
-
-    <FullscreenNavigation v-model="isMenuOpen" />
   </section>
 </template>

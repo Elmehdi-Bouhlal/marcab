@@ -49,8 +49,8 @@ useScrollReveal(content, {
     >
       <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 xl:gap-12">
         <div data-reveal class="sm:col-span-2 lg:col-span-4">
-          <a
-            href="#home"
+          <RouterLink
+            to="/#home"
             class="inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             aria-label="MARCAB home"
           >
@@ -59,7 +59,7 @@ useScrollReveal(content, {
               alt="MARCAB — La Marocaine de Cabotage"
               class="h-auto w-[150px] sm:w-[172px]"
             />
-          </a>
+          </RouterLink>
           <p class="type-paragraph-sm mt-6 max-w-[320px] text-pretty text-white/72">
             Trusted maritime expertise connecting Morocco to regional and international markets with care, precision, and dependable coordination.
           </p>
@@ -77,12 +77,12 @@ useScrollReveal(content, {
           </h2>
           <ul class="mt-5 space-y-3">
             <li v-for="link in group.links" :key="link.href">
-              <a
-                :href="link.href"
+              <RouterLink
+                :to="link.href"
                 class="type-nav text-white/82 transition-colors hover:text-white focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 {{ link.label }}
-              </a>
+              </RouterLink>
             </li>
           </ul>
         </nav>

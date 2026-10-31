@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, watch, type ComponentPublicInstance } from 'vue'
 import { gsap } from 'gsap'
 import ravenVideoUrl from '../assets/raven-menu-alpha.webm'
 import ravenFallbackUrl from '../assets/raven-menu-fallback.png'
@@ -22,7 +22,7 @@ const isRendered = ref(false)
 const isVideoReady = ref(false)
 const supportsAnimatedRaven = ref(true)
 const prefersReducedMotion = ref(false)
-const activeHref = ref('#home')
+const activeHref = ref('/#home')
 
 let animation: gsap.core.Timeline | null = null
 let motionQuery: MediaQueryList | null = null
@@ -32,13 +32,19 @@ let previousBodyPaddingRight = ''
 let appWasInert = false
 
 const setNavLinkRef = (element: unknown, index: number) => {
-  if (element instanceof HTMLElement) {
-    navLinks.value[index] = element
+  const linkElement = element instanceof HTMLElement
+    ? element
+    : (element as ComponentPublicInstance | null)?.$el
+
+  if (linkElement instanceof HTMLElement) {
+    navLinks.value[index] = linkElement
   }
 }
 
 const syncActiveHref = () => {
-  activeHref.value = window.location.hash || '#home'
+  activeHref.value = window.location.pathname === '/about'
+    ? '/about'
+    : `/${window.location.hash || '#home'}`
 }
 
 const focusMenuToggle = () => {
@@ -234,6 +240,7 @@ watch(
 onMounted(() => {
   syncActiveHref()
   window.addEventListener('hashchange', syncActiveHref)
+  window.addEventListener('popstate', syncActiveHref)
   window.addEventListener('keydown', handleKeydown)
 
   const userAgent = navigator.userAgent
@@ -253,6 +260,7 @@ onBeforeUnmount(() => {
   animation?.kill()
   ravenVideo.value?.pause()
   window.removeEventListener('hashchange', syncActiveHref)
+  window.removeEventListener('popstate', syncActiveHref)
   window.removeEventListener('keydown', handleKeydown)
   motionQuery?.removeEventListener('change', handleMotionPreference)
 
@@ -302,11 +310,11 @@ onBeforeUnmount(() => {
       </div>
 
       <nav ref="navFrame" class="raven-navigation" aria-label="Primary navigation">
-        <a
+        <RouterLink
           v-for="(item, index) in MAIN_NAVIGATION"
           :key="item.href"
           :ref="(element) => setNavLinkRef(element, index)"
-          :href="item.href"
+          :to="item.href"
           class="raven-navigation__link"
           :class="{ 'is-active': activeHref === item.href }"
           :aria-current="activeHref === item.href ? 'page' : undefined"
@@ -314,7 +322,7 @@ onBeforeUnmount(() => {
         >
           <span class="raven-navigation__number">{{ item.number }}</span>
           <span class="raven-navigation__label">{{ item.label }}</span>
-        </a>
+        </RouterLink>
       </nav>
     </div>
   </Teleport>

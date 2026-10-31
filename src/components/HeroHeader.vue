@@ -18,8 +18,8 @@ defineEmits<{
 
 <template>
   <header class="flex w-full items-start justify-between">
-    <a
-      href="/"
+    <RouterLink
+      to="/"
       class="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
       aria-label="Marcab home"
     >
@@ -28,7 +28,7 @@ defineEmits<{
         alt="Marcab — La Marocaine de Cabotage"
         class="h-auto w-[136px] sm:w-[158px]"
       />
-    </a>
+    </RouterLink>
 
     <Teleport to="body">
       <MenuToggleButton
