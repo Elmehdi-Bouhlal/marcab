@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref, watch, type ComponentPublicInstance } from 'vue'
+import { useRouter } from 'vue-router'
 import { gsap } from 'gsap'
 import ravenVideoUrl from '../assets/raven-menu-alpha.webm'
 import ravenFallbackUrl from '../assets/raven-menu-fallback.png'
@@ -12,6 +13,8 @@ const props = defineProps<{
 const emit = defineEmits<{
   'update:modelValue': [value: boolean]
 }>()
+
+const router = useRouter()
 
 const overlay = ref<HTMLElement | null>(null)
 const ravenLayer = ref<HTMLElement | null>(null)
@@ -30,6 +33,7 @@ let previouslyFocused: HTMLElement | null = null
 let previousBodyOverflow = ''
 let previousBodyPaddingRight = ''
 let appWasInert = false
+let pendingNavigationHref: string | null = null
 
 const setNavLinkRef = (element: unknown, index: number) => {
   const linkElement = element instanceof HTMLElement
@@ -91,10 +95,17 @@ const playRaven = () => {
 }
 
 const finishClosing = () => {
+  const navigationHref = pendingNavigationHref
+  pendingNavigationHref = null
+
   ravenVideo.value?.pause()
   isRendered.value = false
   setPageInteraction(false)
   previouslyFocused?.focus({ preventScroll: true })
+
+  if (navigationHref) {
+    void router.push(navigationHref)
+  }
 }
 
 const openMenu = async () => {
@@ -180,8 +191,20 @@ const handleVideoReady = () => {
   }
 }
 
-const handleNavigation = (href: string) => {
+const handleNavigation = (event: MouseEvent, href: string) => {
+  if (
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return
+  }
+
+  event.preventDefault()
   activeHref.value = href
+  pendingNavigationHref = href
   requestClose()
 }
 
@@ -313,15 +336,21 @@ onBeforeUnmount(() => {
         <RouterLink
           v-for="(item, index) in MAIN_NAVIGATION"
           :key="item.href"
-          :ref="(element) => setNavLinkRef(element, index)"
           :to="item.href"
-          class="raven-navigation__link"
-          :class="{ 'is-active': activeHref === item.href }"
-          :aria-current="activeHref === item.href ? 'page' : undefined"
-          @click="handleNavigation(item.href)"
+          custom
+          v-slot="{ href }"
         >
-          <span class="raven-navigation__number">{{ item.number }}</span>
-          <span class="raven-navigation__label">{{ item.label }}</span>
+          <a
+            :ref="(element) => setNavLinkRef(element, index)"
+            :href="href"
+            class="raven-navigation__link"
+            :class="{ 'is-active': activeHref === item.href }"
+            :aria-current="activeHref === item.href ? 'page' : undefined"
+            @click="handleNavigation($event, item.href)"
+          >
+            <span class="raven-navigation__number">{{ item.number }}</span>
+            <span class="raven-navigation__label">{{ item.label }}</span>
+          </a>
         </RouterLink>
       </nav>
     </div>
